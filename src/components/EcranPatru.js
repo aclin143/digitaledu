@@ -46,93 +46,11 @@ const CASES = [
                 label: "Pagina 1",
                 intro: "SĂ AFLĂM, DIN START, MAI MULTE DESPRE CELE ÎNTÂMPLATE",
                 blocks: [
-                    { type: "text", content: "Luthera, Sorel, Timotei și Elysia, adolescenți în vârstă de " },
-
                     {
-                        type: "inlineChoice",
-                        id: "c1_age",
-                        options: ["15 ani", "14 ani", "16 ani"],
-                        correct: "15 ani"
-                    },
-
-                    { type: "text", content: ", sunt prieteni apropiați și petrec mult timp " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_how",
-                        options: ["împreună", "separat"],
-                        correct: "împreună"
-                    },
-
-                    { type: "text", content: ". Într-o seară, într-un moment de nechibzuință, au decis să se implice în acțiuni " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_actions",
-                        options: ["de huliganism", "brutale"],
-                        correct: "de huliganism"
-                    },
-
-                    { type: "text", content: ". Plimbându-se prin " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_place",
-                        options: ["oraș", "localitate"],
-                        correct: "oraș"
-                    },
-
-                    { type: "text", content: ", au făcut alegerea greșită de a vandaliza o toaletă publică. Cu gesturi " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_gestures",
-                        options: ["violente", "agresive"],
-                        correct: "violente"
-                    },
-
-                    { type: "text", content: ", au lovit ușa cu picioarele și cu bucăți de lemn. Apoi, după ce au pătruns în interior, au distrus " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_destroyed",
-                        options: ["mobilierul", "pereții"],
-                        correct: "mobilierul"
-                    },
-
-                    { type: "text", content: ", inclusiv sistemul de închidere și cel de taxare." },
-
-                    { type: "text", content: " Consecințele " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_consequences",
-                        options: ["acțiunilor", "faptelor"],
-                        correct: "faptelor"
-                    },
-
-                    { type: "text", content: " lor nu au întârziat să apară. A doua zi proprietarul a descoperit " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_found",
-                        options: ["pagubele", "stricăciunile"],
-                        correct: "pagubele"
-                    },
-
-                    { type: "text", content: " și a anunțat imediat " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c1_called",
-                        options: ["poliția", "secția de poliție"],
-                        correct: "poliția"
-                    },
-
-                    { type: "text", content: "." }
-                ]
-
-                ,
+                        type: "text",
+                        content: "Luthera, Sorel, Timotei și Elysia, adolescenți în vârstă de 15 ani, sunt prieteni apropiați și petrec mult timp împreună. Într-o seară, într-un moment de nechibzuință, au decis să se implice în acțiuni de huliganism. Plimbându-se prin oraș, au făcut alegerea greșită de a vandaliza o toaletă publică. Cu gesturi violente, au lovit ușa cu picioarele și cu bucăți de lemn. Apoi, după ce au pătruns în interior, au distrus mobilierul, inclusiv sistemul de închidere și cel de taxare. Consecințele faptelor lor nu au întârziat să apară. A doua zi, proprietarul a descoperit pagubele și a anunțat imediat poliția."
+                    }
+                    ],
                 questions: [
                     {
                         id: "c1_q1",
@@ -195,127 +113,11 @@ const CASES = [
                 label: "Pagina 1",
                 intro: "SĂ AFLĂM, DIN START, MAI MULTE DESPRE CELE ÎNTÂMPLATE",
                 blocks: [
-                    { type: "text", content: "Oberon, în vârstă de " },
-
                     {
-                        type: "inlineChoice",
-                        id: "c2_age",
-                        options: ["14 ani", "13 ani", "15 ani"],
-                        correct: "14 ani"
-                    },
-
-                    { type: "text", content: ", a luat arma pneumatică a " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_owner",
-                        options: ["tatălui", "părintelui"],
-                        correct: "tatălui"
-                    },
-
-                    { type: "text", content: " său. A sustras-o fără " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_permission",
-                        options: ["permisiune", "voie"],
-                        correct: "permisiune"
-                    },
-
-                    { type: "text", content: ", dorind să se dea mare în fața " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_audience",
-                        options: ["colegilor", "prietenilor"],
-                        correct: "colegilor"
-                    },
-
-                    { type: "text", content: ". În timp ce se plimba cu ei pe o alee, Oberon a decis să folosească arma și, din " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_mistake",
-                        options: ["greșeală", "joacă"],
-                        correct: "greșeală"
-                    },
-
-                    { type: "text", content: ", a tras un foc asupra unei " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_target",
-                        options: ["pisici", "păsări"],
-                        correct: "pisici"
-                    },
-
-                    { type: "text", content: ", rănind-o. " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_who_near",
-                        options: ["Polițiștii", "Trecătorii"],
-                        correct: "Polițiștii"
-                    },
-
-                    { type: "text", content: " se aflau în apropiere. Ei au auzit " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_sound",
-                        options: ["zgomotul", "sunetul"],
-                        correct: "zgomotul"
-                    },
-
-                    { type: "text", content: " împușcăturii și au intervenit imediat. Au găsit grupul de copii adunat în jurul pisicii și pe Oberon care, fiind " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_state",
-                        options: ["speriat", "dezorientat"],
-                        correct: "speriat"
-                    },
-
-                    { type: "text", content: ", a aruncat arma. Polițiștii au interzis imediat accesul la locul incidentului și au pornit cercetările, " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_action",
-                        options: ["preluând", "ridicând"],
-                        correct: "ridicând"
-                    },
-
-                    { type: "text", content: " arma. S-au asigurat că nicio persoană nu a fost " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_injured",
-                        options: ["rănită", "vătămată"],
-                        correct: "rănită"
-                    },
-
-                    { type: "text", content: " și au anunțat Serviciul sanitar-veterinar, pentru a-i acorda ajutor medical pisicii. " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_parents",
-                        options: ["Părinții", "Bunicii"],
-                        correct: "Părinții"
-                    },
-
-                    { type: "text", content: " copiilor au fost contactați imediat și s-au deplasat cu toții spre " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c2_where",
-                        options: ["sectorul de poliție", "școală"],
-                        correct: "sectorul de poliție"
-                    },
-
-                    { type: "text", content: ", pentru a clarifica situația." }
-                ]
-
-                ,
+                        type: "text",
+                        content: "Oberon, în vârstă de 14 ani, a luat arma pneumatică a tatălui său fără permisiune, dorind să se dea mare în fața colegilor. În timp ce se plimba cu ei pe o alee, Oberon a decis să folosească arma și, din greșeală, a tras un foc asupra unei pisici, rănind-o. Polițiștii se aflau în apropiere și au auzit zgomotul împușcăturii, intervenind imediat. Au găsit grupul de copii adunat în jurul pisicii și pe Oberon care, fiind speriat, a aruncat arma. Polițiștii au interzis imediat accesul la locul incidentului și au început cercetările, ridicând arma. S-au asigurat că nicio persoană nu a fost rănită și au anunțat Serviciul sanitar-veterinar pentru a acorda ajutor medical pisicii. Părinții copiilor au fost contactați imediat, iar aceștia s-au deplasat împreună spre sectorul de poliție pentru a clarifica situația."
+                    }
+                ],
                 questions: [
                     {
                         id: "c2_q1",
@@ -374,82 +176,11 @@ const CASES = [
                 label: "Pagina 1",
                 intro: "SĂ AFLĂM, DIN START, MAI MULTE DESPRE CELE ÎNTÂMPLATE",
                 blocks: [
-                    { type: "text", content: "Thorian, în vârstă de " },
-
                     {
-                        type: "inlineChoice",
-                        id: "c3_age",
-                        options: ["16 ani", "17 ani", "18 ani"],
-                        correct: "17 ani"
-                    },
-
-                    { type: "text", content: ", este elev în clasa a XII-a. Locuiește cu " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c3_lives",
-                        options: ["părinții", "bunici"],
-                        correct: "părinții"
-                    },
-
-                    { type: "text", content: " și, în general, are rezultate bune la școală. Totuși, într-o zi, supărat din cauza unei note slabe, Thorian a rostit cuvinte " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c3_words",
-                        options: ["urâte", "jignitoare", "ofensatoare"],
-                        correct: "ofensatoare"
-                    },
-
-                    { type: "text", content: " în fața colegilor și profesorilor. Aceste cuvinte au fost îndreptate către " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c3_target",
-                        options: ["profesoara sa", "colegii"],
-                        correct: "profesoara sa"
-                    },
-
-                    { type: "text", content: ", cauzându-i un mare disconfort emoțional. Atmosfera din clasă a devenit " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c3_atmosphere",
-                        options: ["tensionată", "încordată", "apăsătoare"],
-                        correct: "tensionată"
-                    },
-
-                    { type: "text", content: ". Profesoara, afectată de situație, a decis să-l informeze pe " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c3_inform",
-                        options: ["directorul școlii", "consilierul"],
-                        correct: "directorul școlii"
-                    },
-
-                    { type: "text", content: ". Scopul acestei sesizări a fost pentru a-l " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c3_goal",
-                        options: ["înțelege", "ajuta"],
-                        correct: "ajuta"
-                    },
-
-                    { type: "text", content: " pe băiat, având în vedere că atitudinea lui Thorian a fost percepută ca foarte agresivă și necaracteristică lui. Directorul urma să intervină pentru a " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c3_solution",
-                        options: ["soluționa problema", "găsi soluții"],
-                        correct: "găsi soluții"
-                    },
-
-                    { type: "text", content: ", căutând o cale de a remedia situația și de a-i sprijini pe toți cei implicați." }
-                ]
-
-                ,
+                        type: "text",
+                        content: "Thorian, în vârstă de 17 ani, este elev în clasa a XII-a. Locuiește cu părinții și, în general, are rezultate bune la școală. Totuși, într-o zi, supărat din cauza unei note slabe, Thorian a rostit cuvinte ofensatoare în fața colegilor și profesorilor. Aceste cuvinte au fost îndreptate către profesoara sa, cauzându-i un mare disconfort emoțional. Atmosfera din clasă a devenit tensionată. Profesoara, afectată de situație, a decis să-l informeze pe directorul școlii. Scopul acestei sesizări a fost pentru a-l ajuta pe băiat, având în vedere că atitudinea lui Thorian a fost percepută ca foarte agresivă și necaracteristică lui. Directorul urma să intervină pentru a găsi soluții, căutând o cale de a remedia situația și de a-i sprijini pe toți cei implicați."
+                    }
+                ],
                 questions: [
                     {
                         id: "c3_q1",
@@ -512,90 +243,11 @@ const CASES = [
                 label: "Pagina 1",
                 intro: "SĂ AFLĂM, DIN START, MAI MULTE DESPRE CELE ÎNTÂMPLATE",
                 blocks: [
-                    { type: "text", content: "Gaspar, în vârstă de " },
-
                     {
-                        type: "inlineChoice",
-                        id: "c4_age",
-                        options: ["16 ani", "17 ani", "18 ani"],
-                        correct: "17 ani"
-                    },
-
-                    { type: "text", content: ", a întârziat la autobuzul școlar și a fost nevoit să meargă la " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_where",
-                        options: ["gara auto", "autogară"],
-                        correct: "gara auto"
-                    },
-
-                    { type: "text", content: " pentru a lua un alt mijloc de transport către liceu. În grabă, a urcat în autobuz fără să-și cumpere " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_ticket",
-                        options: ["bilet", "tichet"],
-                        correct: "bilet"
-                    },
-
-                    { type: "text", content: ", sperând că va trece " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_how",
-                        options: ["neobservat", "rapid"],
-                        correct: "neobservat"
-                    },
-
-                    { type: "text", content: " de către șofer, din cauza aglomerației. În timpul călătoriei, a fost oprit de " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_who",
-                        options: ["controlori", "șofer"],
-                        correct: "controlori"
-                    },
-
-                    { type: "text", content: ", care au constatat că Gaspar călătorea fără bilet și l-au " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_action",
-                        options: ["amendat", "avertizat"],
-                        correct: "amendat"
-                    },
-
-                    { type: "text", content: ". Gaspar a refuzat să " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_refuse",
-                        options: ["achite", "plătească"],
-                        correct: "plătească"
-                    },
-
-                    { type: "text", content: " amenda și a avut un comportament " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_behavior",
-                        options: ["agresiv", "violent"],
-                        correct: "agresiv"
-                    },
-
-                    { type: "text", content: " față de controlori. În cele din urmă, controlorul a anunțat " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c4_called",
-                        options: ["poliția", "părinții"],
-                        correct: "poliția"
-                    },
-
-                    { type: "text", content: ", care a intervenit pentru a clarifica situația." }
+                        type: "text",
+                        content: "Gaspar, în vârstă de 17 ani, a întârziat la autobuzul școlar și a fost nevoit să meargă la gara auto pentru a lua un alt mijloc de transport către liceu. În grabă, a urcat în autobuz fără să-și cumpere bilet, sperând că va trece neobservat de către șofer, din cauza aglomerației. În timpul călătoriei, a fost oprit de controlori, care au constatat că Gaspar călătorea fără bilet și l-au amendat. Gaspar a refuzat să plătească amenda și a avut un comportament agresiv față de controlori. În cele din urmă, controlorul a anunțat poliția, care a intervenit pentru a clarifica situația."
+                    }
                 ]
-
                 ,
                 questions: [
                     {
@@ -657,99 +309,18 @@ const CASES = [
 
     {
         id: "caz5",
-        title: "CAZUL 5 – Șantaj (din poza ta)",
+        title: "CAZUL 5 – Șantaj (model)",
         pages: [
             {
                 label: "Pagina 1",
                 intro: "SĂ AFLĂM, DIN START, MAI MULTE DESPRE CELE ÎNTÂMPLATE",
                 blocks: [
-                    { type: "text", content: "Cleo, în vârstă de " },
-
                     {
-                        type: "inlineChoice",
-                        id: "c5_cleo_age",
-                        options: ["14 ani", "15 ani", "16 ani"],
-                        correct: "15 ani"
-                    },
+                        type: "text",
+                        content: "Cleo, în vârstă de 15 ani, a avut o conversație îndelungată pe o rețea de socializare cu Titus, care are 16 ani. În timpul unei astfel de discuții, Titus i-a cerut lui Cleo să îi trimită poze personale, pentru a-și face o părere despre ea. Cleo, crezând că acest gest va fi apreciat și având sentimente de simpatie față de Titus, i-a trimis pozele solicitate. Ulterior, când s-au despărțit, Titus, pentru a se răzbuna, a arătat pozele prietenilor săi. Ei au început să o șantajeze pe Cleo cu aceste imagini. Situația a devenit foarte dificilă pentru fată și, în cele din urmă, a povestit totul părinților săi. Aceștia au luat imediat măsuri și au anunțat poliția, solicitând ajutor pentru a o proteja."
+                    }
+                ],
 
-                    { type: "text", content: ", a avut o conversație îndelungată pe o rețea de socializare cu Titus, care are " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_titus_age",
-                        options: ["15 ani", "16 ani", "17 ani"],
-                        correct: "16 ani"
-                    },
-
-                    { type: "text", content: ". În timpul unei astfel de discuții, Titus i-a cerut lui Cleo să îi trimită " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_images",
-                        options: ["imagini", "poze", "fotografii"],
-                        correct: "poze"
-                    },
-
-                    { type: "text", content: " personale, în care să fie îmbrăcată provocator, pentru a-și face o părere despre cât de atrăgătoare este. Cleo, crezând că acest gest va fi apreciat și având sentimente de " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_feelings",
-                        options: ["simpatie", "dragoste", "iubire"],
-                        correct: "simpatie"
-                    },
-
-                    { type: "text", content: " față de Titus, i-a trimis pozele solicitate." },
-
-                    { type: "text", content: " Ulterior, când s-au " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_breakup",
-                        options: ["despărțit", "certat"],
-                        correct: "despărțit"
-                    },
-
-                    { type: "text", content: ", Titus, pentru a se răzbuna, a arătat pozele " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_to_whom",
-                        options: ["prietenilor", "amicilor", "colegilor"],
-                        correct: "prietenilor"
-                    },
-
-                    { type: "text", content: " săi. Ei au început să o " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_action",
-                        options: ["șantajeze", "amenințe"],
-                        correct: "șantajeze"
-                    },
-
-                    { type: "text", content: " pe Cleo cu aceste imagini. Situația a devenit insuportabilă pentru fată și, în cele din urmă, a povestit totul " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_parents",
-                        options: ["părinților săi", "mamei", "tatălui"],
-                        correct: "părinților săi"
-                    },
-
-                    { type: "text", content: ". Aceștia au luat imediat măsuri și au anunțat " },
-
-                    {
-                        type: "inlineChoice",
-                        id: "c5_called",
-                        options: ["poliția", "secția de poliție", "112"],
-                        correct: "poliția"
-                    },
-
-                    { type: "text", content: ", solicitând ajutor pentru a o proteja pe fiica lor." }
-                ]
-
-                ,
                 questions: [
                     {
                         id: "c5_q1",
