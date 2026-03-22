@@ -13,6 +13,7 @@ import Diploma from "./components/Diploma";
 import ScrollToTop from "./components/ScrollToTop";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Admin from "./components/Admin";
 
 function App() {
     return (
@@ -34,6 +35,7 @@ function App() {
                         <Route path="/ecran7" element={<EcranSapte />} />
                         <Route path="/ecran8" element={<EcranOpt />} />
                         <Route path="/diploma" element={<Diploma />} />
+                        <Route path="/admin" element={<Admin />} />
                     </Routes>
                 </main>
 

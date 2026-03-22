@@ -11,6 +11,7 @@ export default function EcranUnu() {
         community: "",
         citizenMeaning: "",
         responsibility: null,
+        gender: "",
     });
     const [submitStatus, setSubmitStatus] = useState("idle");
     const [hasSignature, setHasSignature] = useState(false);
@@ -64,41 +65,53 @@ export default function EcranUnu() {
         form.citizenMeaning.trim().length > 2 &&
         form.responsibility >= 1 &&
         form.responsibility <= 10 &&
+        form.gender !== "" &&
         hasSignature;
 
 
 
 
     const saveToFirebase = async () => {
-        console.log("CLICK");
-        console.log("isValid =", isValid);
-        console.log("form =", form);
-        console.log("hasSignature =", hasSignature);
+        try {
+            console.log("CLICK");
+            console.log("isValid =", isValid);
+            console.log("form =", form);
+            console.log("hasSignature =", hasSignature);
 
-        if (!isValid) return;
+            if (!isValid) {
+                console.log("INVALID FORM");
+                return false;
+            }
 
-        console.log("TRECE DE VALIDARE");
+            if (!canvasRef.current) {
+                console.log("Canvas lipseste");
+                return false;
+            }
 
-        const signatureBase64 = canvasRef.current.toDataURL("image/png");
+            console.log("TRECE DE VALIDARE");
 
-        const docRef = await addDoc(collection(db, "pasapoarteCivice"), {
-            ...form,
-            signature: signatureBase64,
-            createdAt: serverTimestamp(),
-        });
+            const signatureBase64 = canvasRef.current.toDataURL("image/png");
 
-// 🔑 CHEI CORECTE
-        localStorage.setItem("pasaportId", docRef.id);
-        localStorage.setItem("copilFullName", form.fullName);
+            const docRef = await addDoc(collection(db, "pasapoarteCivice"), {
+                ...form,
+                signature: signatureBase64,
+                createdAt: serverTimestamp(),
+            });
 
+            localStorage.setItem("pasaportId", docRef.id);
+            localStorage.setItem("copilFullName", form.fullName);
+            localStorage.setItem("gender", form.gender);
 
-        localStorage.setItem("pasaportId", docRef.id);
+            setSubmitStatus("success");
 
+            console.log("SALVAT");
 
-        setSubmitStatus("success");
+            return true;
 
-
-        console.log("SALVAT");
+        } catch (error) {
+            console.error("EROARE FIREBASE:", error);
+            return false;
+        }
     };
     return (
         <div
@@ -162,6 +175,7 @@ export default function EcranUnu() {
                 <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[340px_1fr] divide-y lg:divide-y-0 lg:divide-x divide-[#787A91]/20">
 
                     {/* LEFT PANEL: BIOMETRICS */}
+
                     <div className="p-5 sm:p-8 lg:p-10 space-y-8 bg-black/30">
                         <div
                             className="relative group cursor-none"
@@ -171,7 +185,9 @@ export default function EcranUnu() {
                             <div className="absolute -inset-1 bg-gradient-to-b from-[#787A91]/40 to-transparent rounded-sm group-hover:from-[#EEEEEE]/30 transition-all duration-500" />
                             <div className="relative aspect-[3/4] border border-[#787A91]/50 overflow-hidden bg-[#141E61]/20">
                                 <img
-                                    src="/images/img.png"
+                                    src={form.gender === "Feminin"
+                                        ? "/images/img69.png"
+                                        : "/images/img.png"}
                                     alt="Identitate"
                                     className="w-full h-full object-cover grayscale contrast-125 transition-transform duration-1000 group-hover:scale-110"
                                 />
@@ -187,6 +203,23 @@ export default function EcranUnu() {
                         </div>
 
                         <div className="space-y-6">
+                            <Field label="Sex">
+                                <div className="flex gap-4">
+                                    {["Masculin", "Feminin"].map((g) => (
+                                        <button
+                                            key={g}
+                                            onClick={() => setField("gender", g)}
+                                            className={`flex-1 py-3 text-xs font-bold border transition-all
+                    ${form.gender === g
+                                                ? "bg-[#EEEEEE] text-[#0F044C] border-[#EEEEEE]"
+                                                : "bg-[#141E61]/30 text-[#787A91] border-[#787A91]/20 hover:border-[#EEEEEE]/50"
+                                            }`}
+                                        >
+                                            {g}
+                                        </button>
+                                    ))}
+                                </div>
+                            </Field>
                             <Field label="Titular Document" active={isHovered === 'name'}>
                                 <Input
                                     placeholder="Prenume"
@@ -227,6 +260,7 @@ export default function EcranUnu() {
                                     onBlur={() => setIsHovered(null)}
                                 />
                             </Field>
+
                         </div>
                     </div>
 
@@ -331,8 +365,10 @@ export default function EcranUnu() {
 
                     <button
                         onClick={async () => {
-                            await saveToFirebase();
-                            navigate("/formular");
+                            const ok = await saveToFirebase();
+                            if (ok) {
+                                navigate("/formular");
+                            }
                         }}
 
 

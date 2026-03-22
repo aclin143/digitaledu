@@ -5,7 +5,8 @@ import { Download } from "lucide-react";
 export default function Diploma() {
     const diplomaRef = useRef(null);
     const numeCopil = localStorage.getItem("copilFullName");
-
+    const gender = localStorage.getItem("gender");
+    const genderShort = gender === "Feminin" ? "F" : "M";
     const downloadDiploma = async () => {
         if (!diplomaRef.current) return;
 
@@ -71,7 +72,16 @@ export default function Diploma() {
                     >
                         {numeCopil ? numeCopil.toUpperCase() : "—"}
                     </div>
-
+                    <div
+                        className="absolute text-[#0F044C] font-bold text-[10px] sm:text-[12px] md:text-[16px]"
+                        style={{
+                            top: "55%",
+                            left: "70%",
+                            transform: "translate(-50%, -50%)",
+                        }}
+                    >
+                        {genderShort}
+                    </div>
                 </div>
             </div>
 
