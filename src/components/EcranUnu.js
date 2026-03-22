@@ -365,10 +365,8 @@ export default function EcranUnu() {
 
                     <button
                         onClick={async () => {
-                            const ok = await saveToFirebase();
-                            if (ok) {
-                                navigate("/formular");
-                            }
+                            await saveToFirebase();
+                            navigate("/formular");
                         }}
 
 

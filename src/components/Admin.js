@@ -1,16 +1,44 @@
 import React, { useEffect, useState } from "react";
-import { db } from "../firebase";
+import { db, auth } from "../firebase";
 import {
     collection,
     getDocs,
     deleteDoc,
     doc,
 } from "firebase/firestore";
+import {
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+} from "firebase/auth";
 
 const Admin = () => {
+    const [user, setUser] = useState(null);
     const [users, setUsers] = useState([]);
 
-    // 🔄 LOAD DATA
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    // 🔐 AUTH
+    useEffect(() => {
+        const unsub = onAuthStateChanged(auth, (u) => {
+            setUser(u);
+            if (u) fetchData();
+        });
+        return () => unsub();
+    }, []);
+
+    // 🔑 LOGIN
+    const login = async () => {
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+        } catch (err) {
+            console.error(err);
+            alert("Login failed");
+        }
+    };
+
+    // 🔄 FETCH
     const fetchData = async () => {
         try {
             const snapshot = await getDocs(collection(db, "pasapoarteCivice"));
@@ -22,100 +50,129 @@ const Admin = () => {
 
             setUsers(data);
         } catch (err) {
-            console.error("Eroare la încărcare:", err);
+            console.error("Fetch error:", err);
         }
     };
-
-    useEffect(() => {
-        fetchData();
-    }, []);
 
     // ❌ DELETE ONE
     const deleteUser = async (id) => {
-        try {
-            await deleteDoc(doc(db, "pasapoarteCivice", id));
-            fetchData();
-        } catch (err) {
-            console.error("Eroare delete:", err);
-        }
+        await deleteDoc(doc(db, "pasapoarteCivice", id));
+        fetchData();
     };
 
-    // 💣 DELETE ALL
+    // ❌ DELETE ALL
     const deleteAll = async () => {
         if (!window.confirm("Sigur vrei să ștergi TOT?")) return;
 
-        try {
-            const snapshot = await getDocs(collection(db, "pasapoarteCivice"));
+        const snapshot = await getDocs(collection(db, "pasapoarteCivice"));
 
-            await Promise.all(
-                snapshot.docs.map((d) =>
-                    deleteDoc(doc(db, "pasapoarteCivice", d.id))
-                )
-            );
+        await Promise.all(
+            snapshot.docs.map((d) =>
+                deleteDoc(doc(db, "pasapoarteCivice", d.id))
+            )
+        );
 
-            fetchData();
-        } catch (err) {
-            console.error("Eroare delete all:", err);
-        }
+        fetchData();
     };
 
-    // ✂️ LIMIT TEXT 100 CHAR
-    const truncateText = (text, maxLength = 100) => {
+    // 🚪 LOGOUT
+    const logout = async () => {
+        await signOut(auth);
+        setUsers([]);
+    };
+
+    // ✂️ TEXT LIMIT
+    const truncate = (text, max = 100) => {
         if (!text) return "";
-
         const str = String(text);
-
-        return str.length > maxLength
-            ? str.slice(0, maxLength) + "..."
-            : str;
+        return str.length > max ? str.slice(0, max) + "..." : str;
     };
 
+    // 🔐 LOGIN UI
+    if (!user) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-[#0B0F2A] text-white">
+                <div className="backdrop-blur-xl bg-white/5 border border-white/10 p-8 rounded-2xl shadow-2xl w-[320px]">
+
+                    <h2 className="text-center text-lg tracking-widest mb-6 opacity-70">
+                        ADMIN LOGIN
+                    </h2>
+
+                    <input
+                        placeholder="Email"
+                        className="w-full mb-4 p-2 bg-white/5 border border-white/10 rounded-md outline-none"
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        className="w-full mb-6 p-2 bg-white/5 border border-white/10 rounded-md outline-none"
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+
+                    <button
+                        onClick={login}
+                        className="w-full py-2 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-md hover:opacity-90 transition"
+                    >
+                        Sign In
+                    </button>
+
+                </div>
+            </div>
+        );
+    }
+
+    // 🔐 ADMIN PANEL
     return (
-        <div className="min-h-screen bg-[#0B0F2A] text-white p-6">
+        <div className="min-h-screen bg-[#0B0F2A] text-white p-8">
 
-            <h1 className="text-3xl font-light tracking-widest text-center mb-8">
-                Admin Panel
-            </h1>
+            {/* HEADER */}
+            <div className="flex justify-between items-center mb-10">
+                <h1 className="text-2xl tracking-widest opacity-80">
+                    ADMIN DASHBOARD
+                </h1>
 
-            {/* BUTTONS */}
-            <div className="flex justify-center gap-4 mb-8">
+                <div className="flex gap-3">
+                    <button
+                        onClick={fetchData}
+                        className="px-4 py-2 text-sm bg-white/10 rounded-md hover:bg-white/20 transition"
+                    >
+                        Reload
+                    </button>
 
-                <button
-                    onClick={fetchData}
-                    className="px-5 py-2 rounded-lg bg-blue-600/80 hover:bg-blue-500 transition text-sm"
-                >
-                    Încarcă datele
-                </button>
+                    <button
+                        onClick={deleteAll}
+                        className="px-4 py-2 text-sm bg-red-500/80 rounded-md hover:bg-red-500 transition"
+                    >
+                        Delete All
+                    </button>
 
-                <button
-                    onClick={deleteAll}
-                    className="px-5 py-2 rounded-lg bg-red-600/80 hover:bg-red-500 transition text-sm"
-                >
-                    Șterge TOT
-                </button>
-
+                    <button
+                        onClick={logout}
+                        className="px-4 py-2 text-sm bg-gray-500/70 rounded-md hover:bg-gray-500 transition"
+                    >
+                        Logout
+                    </button>
+                </div>
             </div>
 
-            {/* USERS */}
+            {/* CARDS */}
             <div className="grid md:grid-cols-2 gap-6">
 
                 {users.length === 0 && (
-                    <p className="text-center text-white/50 col-span-2">
-                        Nu există date
+                    <p className="text-center text-white/40 col-span-2">
+                        No data available
                     </p>
                 )}
 
                 {users.map((item) => (
                     <div
                         key={item.id}
-                        className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+                        className="backdrop-blur-xl bg-white/5 border border-white/10 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
                     >
-                        <h2 className="text-sm uppercase tracking-widest text-white/40 mb-4">
-                            User
-                        </h2>
+                        <div className="space-y-2 text-sm">
 
-                        {/* DATA */}
-                        <div className="space-y-2 text-sm break-words">
                             {Object.entries(item).map(([key, value]) => {
                                 let displayValue = value;
 
@@ -133,29 +190,31 @@ const Admin = () => {
                                         className="flex justify-between gap-4"
                                     >
                                         <span className="text-white/40">
-                                            {key}:
+                                            {key}
                                         </span>
 
                                         <span
-                                            className="text-white text-right max-w-[60%]"
+                                            className="text-right max-w-[60%] break-words break-all overflow-hidden"
                                             title={displayValue}
                                         >
-                                            {truncateText(displayValue, 100)}
+                                            {truncate(displayValue, 100)}
                                         </span>
                                     </p>
                                 );
                             })}
+
                         </div>
 
                         {/* DELETE */}
-                        <div className="mt-5 flex justify-end">
+                        <div className="mt-6 flex justify-end">
                             <button
                                 onClick={() => deleteUser(item.id)}
-                                className="text-xs px-4 py-1 rounded-md bg-white/10 hover:bg-white/20 transition"
+                                className="text-xs px-4 py-1 rounded-md bg-white/10 hover:bg-red-500/60 transition"
                             >
-                                Șterge
+                                Delete
                             </button>
                         </div>
+
                     </div>
                 ))}
 
