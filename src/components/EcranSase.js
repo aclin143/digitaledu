@@ -35,31 +35,48 @@ const ROLES = [
 
 export default function Ecran6() {
     const navigate = useNavigate();
+
     const [role, setRole] = useState("");
     const [invatare, setInvatare] = useState("");
 
-    // întrebări EXTRA (NU se salvează)
     const [calitati, setCalitati] = useState("");
     const [dificultati, setDificultati] = useState("");
 
     const isValid = role && invatare.trim().length >= 5;
 
-    const saveAndContinue = async () => {
-        if (!isValid) return;
+    /* 🔍 DEBUG */
+    console.log("ROLE:", role);
+    console.log("INVATARE:", invatare);
+    console.log("VALID:", isValid);
+    console.log("PASSPORT:", localStorage.getItem("pasaportId"));
 
-        const pasaportId = localStorage.getItem("pasaportId");
-        if (!pasaportId) {
-            alert("Eroare: copilul nu este identificat.");
+    const saveAndContinue = async () => {
+        if (!isValid) {
+            alert("Completează corect câmpurile!");
             return;
         }
 
-        await updateDoc(doc(db, "pasapoarteCivice", pasaportId), {
-            rolJucat: role,
-            ceAmInvatatDespreRol: invatare.trim(),
-            rolUpdatedAt: serverTimestamp(),
-        });
+        const pasaportId = localStorage.getItem("pasaportId");
 
-        navigate("/ecran7");
+        if (!pasaportId) {
+            alert("Nu există ID în localStorage");
+            return;
+        }
+
+        try {
+            await updateDoc(doc(db, "pasapoarteCivice", pasaportId), {
+                rolJucat: role,
+                ceAmInvatatDespreRol: invatare.trim(),
+                rolUpdatedAt: serverTimestamp(),
+            });
+
+            console.log("SALVAT CU SUCCES");
+            navigate("/ecran7");
+
+        } catch (err) {
+            console.error("EROARE FIREBASE:", err);
+            alert("Eroare la salvare (rules / auth)");
+        }
     };
 
     return (
@@ -71,17 +88,10 @@ export default function Ecran6() {
                     <h1 className="text-4xl md:text-5xl font-black text-[#0F044C] mb-4">
                         Nivelul 6 – EU ÎN ROL CIVIC
                     </h1>
-                    <p className="text-[#787A91] text-lg max-w-3xl">
-                        Alege rolul pe care l-ai jucat și răspunde la întrebări.
-                    </p>
                 </header>
 
                 {/* ROLE SELECT */}
                 <section className="bg-white/80 rounded-[2rem] p-8 shadow">
-                    <h2 className="font-black text-xl text-[#0F044C] mb-6">
-                        Rolul jucat
-                    </h2>
-
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         {ROLES.map((r) => {
                             const Icon = r.icon;
@@ -91,72 +101,58 @@ export default function Ecran6() {
                                 <button
                                     key={r.label}
                                     onClick={() => setRole(r.label)}
-                                    className={`flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all
-                    ${
+                                    className={`flex flex-col items-center gap-3 p-5 rounded-2xl border transition
+                                    ${
                                         active
-                                            ? "bg-[#0F044C] text-white border-[#0F044C]"
-                                            : "bg-white hover:bg-[#0F044C]/5 border-[#787A91]/30"
+                                            ? "bg-[#0F044C] text-white"
+                                            : "bg-white hover:bg-[#0F044C]/5"
                                     }`}
                                 >
-                                    <Icon size={26} />
+                                    <Icon size={24} />
                                     <span className="text-sm font-bold text-center">
-                    {r.label}
-                  </span>
+                                        {r.label}
+                                    </span>
                                 </button>
                             );
                         })}
                     </div>
                 </section>
 
-                {/* ÎNTREBĂRI */}
+                {/* QUESTIONS */}
                 <section className="bg-white/80 rounded-[2rem] p-8 shadow space-y-6">
 
-                    <div>
-                        <label className="font-black text-[#0F044C]">
-                            Ce am învățat despre acest rol? <span className="text-red-500">*</span>
-                        </label>
-                        <textarea
-                            value={invatare}
-                            onChange={(e) => setInvatare(e.target.value)}
-                            className="w-full h-28 mt-2 rounded-xl border border-[#787A91]/30 p-4 resize-none text-lg"
-                            placeholder="Scrie câteva rânduri..."
-                        />
-                    </div>
+                    <textarea
+                        value={invatare}
+                        onChange={(e) => setInvatare(e.target.value)}
+                        className="w-full h-28 p-4 rounded-xl border"
+                        placeholder="Ce ai învățat?"
+                    />
 
-                    <div>
-                        <label className="font-black text-[#0F044C]">
-                            Ce calități sunt necesare pentru acest rol?
-                        </label>
-                        <textarea
-                            value={calitati}
-                            onChange={(e) => setCalitati(e.target.value)}
-                            className="w-full h-24 mt-2 rounded-xl border border-[#787A91]/30 p-4 resize-none"
-                        />
-                    </div>
+                    <textarea
+                        value={calitati}
+                        onChange={(e) => setCalitati(e.target.value)}
+                        className="w-full h-24 p-4 rounded-xl border"
+                        placeholder="Calități"
+                    />
 
-                    <div>
-                        <label className="font-black text-[#0F044C]">
-                            Ce dificultăți ai întâlnit?
-                        </label>
-                        <textarea
-                            value={dificultati}
-                            onChange={(e) => setDificultati(e.target.value)}
-                            className="w-full h-24 mt-2 rounded-xl border border-[#787A91]/30 p-4 resize-none"
-                        />
-                    </div>
+                    <textarea
+                        value={dificultati}
+                        onChange={(e) => setDificultati(e.target.value)}
+                        className="w-full h-24 p-4 rounded-xl border"
+                        placeholder="Dificultăți"
+                    />
 
                 </section>
 
-                {/* ACTION */}
+                {/* BUTTON */}
                 <div className="flex justify-end">
                     <button
                         disabled={!isValid}
                         onClick={saveAndContinue}
-                        className={`px-10 py-5 rounded-2xl font-black uppercase tracking-[0.25em] transition
-              ${
+                        className={`px-8 py-4 rounded-xl font-bold ${
                             isValid
-                                ? "bg-[#0F044C] text-white hover:shadow-[0_15px_40px_rgba(15,4,76,0.3)]"
-                                : "bg-[#0F044C]/20 text-[#0F044C]/40 cursor-not-allowed"
+                                ? "bg-[#0F044C] text-white"
+                                : "bg-gray-300 cursor-not-allowed"
                         }`}
                     >
                         Continuă
