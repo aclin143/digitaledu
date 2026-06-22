@@ -17,7 +17,7 @@ export default function Header() {
                     {/* CENTRU – FEDERAȚIE (FOCAL POINT) */}
                     <div className="flex justify-center">
                         <img
-                            src="/images/federatie.png"
+                            src="/images/nouacentru.png"
                             alt="Federația"
                             className="h-18 md:h-20 object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
                         />
