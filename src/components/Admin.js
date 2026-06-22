@@ -19,7 +19,18 @@ const Admin = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    // 🔐 AUTH
+    const [filterKey, setFilterKey] = useState("all");
+    const [search, setSearch] = useState("");
+
+    const fields = [
+        { label: "Toate datele", value: "all" },
+        { label: "Nume", value: "fullName" },
+        { label: "Vârstă", value: "age" },
+        { label: "Comunitate", value: "community" },
+        { label: "Gen", value: "gender" },
+        { label: "Clasă", value: "className" },
+    ];
+
     useEffect(() => {
         const unsub = onAuthStateChanged(auth, (u) => {
             setUser(u);
@@ -28,7 +39,6 @@ const Admin = () => {
         return () => unsub();
     }, []);
 
-    // 🔑 LOGIN
     const login = async () => {
         try {
             await signInWithEmailAndPassword(auth, email, password);
@@ -38,7 +48,6 @@ const Admin = () => {
         }
     };
 
-    // 🔄 FETCH
     const fetchData = async () => {
         try {
             const snapshot = await getDocs(collection(db, "pasapoarteCivice"));
@@ -54,13 +63,11 @@ const Admin = () => {
         }
     };
 
-    // ❌ DELETE ONE
     const deleteUser = async (id) => {
         await deleteDoc(doc(db, "pasapoarteCivice", id));
         fetchData();
     };
 
-    // ❌ DELETE ALL
     const deleteAll = async () => {
         if (!window.confirm("Sigur vrei să ștergi TOT?")) return;
 
@@ -75,25 +82,56 @@ const Admin = () => {
         fetchData();
     };
 
-    // 🚪 LOGOUT
     const logout = async () => {
         await signOut(auth);
         setUsers([]);
     };
 
-    // ✂️ TEXT LIMIT
     const truncate = (text, max = 100) => {
         if (!text) return "";
         const str = String(text);
         return str.length > max ? str.slice(0, max) + "..." : str;
     };
 
-    // 🔐 LOGIN UI
+    const formatValue = (value) => {
+        if (value && value.seconds) {
+            return new Date(value.seconds * 1000).toLocaleString();
+        }
+
+        if (typeof value === "object" && value !== null) {
+            return JSON.stringify(value);
+        }
+
+        return value ?? "";
+    };
+
+    const filteredUsers = users.filter((item) => {
+        if (!search.trim()) return true;
+
+        const searchText = search.toLowerCase();
+
+        if (filterKey === "all") {
+            return Object.values(item).some((value) =>
+                String(formatValue(value)).toLowerCase().includes(searchText)
+            );
+        }
+
+        return String(formatValue(item[filterKey]))
+            .toLowerCase()
+            .includes(searchText);
+    });
+
+    const sortedUsers = [...filteredUsers].sort((a, b) => {
+        if (filterKey === "all") return 0;
+
+        return String(formatValue(a[filterKey]))
+            .localeCompare(String(formatValue(b[filterKey])));
+    });
+
     if (!user) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-[#0B0F2A] text-white">
                 <div className="backdrop-blur-xl bg-white/5 border border-white/10 p-8 rounded-2xl shadow-2xl w-[320px]">
-
                     <h2 className="text-center text-lg tracking-widest mb-6 opacity-70">
                         ADMIN LOGIN
                     </h2>
@@ -117,18 +155,14 @@ const Admin = () => {
                     >
                         Sign In
                     </button>
-
                 </div>
             </div>
         );
     }
 
-    // 🔐 ADMIN PANEL
     return (
         <div className="min-h-screen bg-[#0B0F2A] text-white p-8">
-
-            {/* HEADER */}
-            <div className="flex justify-between items-center mb-10">
+            <div className="flex justify-between items-center mb-6">
                 <h1 className="text-2xl tracking-widest opacity-80">
                     ADMIN DASHBOARD
                 </h1>
@@ -157,68 +191,126 @@ const Admin = () => {
                 </div>
             </div>
 
-            {/* CARDS */}
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="flex flex-wrap gap-4 mb-8">
+                <select
+                    value={filterKey}
+                    onChange={(e) => setFilterKey(e.target.value)}
+                    className="bg-white/10 border border-white/10 rounded-md px-4 py-2 outline-none text-sm"
+                >
+                    {fields.map((field) => (
+                        <option
+                            key={field.value}
+                            value={field.value}
+                            className="bg-[#0B0F2A]"
+                        >
+                            {field.label}
+                        </option>
+                    ))}
+                </select>
 
-                {users.length === 0 && (
-                    <p className="text-center text-white/40 col-span-2">
-                        No data available
-                    </p>
-                )}
-
-                {users.map((item) => (
-                    <div
-                        key={item.id}
-                        className="backdrop-blur-xl bg-white/5 border border-white/10 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
-                    >
-                        <div className="space-y-2 text-sm">
-
-                            {Object.entries(item).map(([key, value]) => {
-                                let displayValue = value;
-
-                                if (value && value.seconds) {
-                                    displayValue = new Date(
-                                        value.seconds * 1000
-                                    ).toLocaleString();
-                                } else if (typeof value === "object") {
-                                    displayValue = JSON.stringify(value);
-                                }
-
-                                return (
-                                    <p
-                                        key={key}
-                                        className="flex justify-between gap-4"
-                                    >
-                                        <span className="text-white/40">
-                                            {key}
-                                        </span>
-
-                                        <span
-                                            className="text-right max-w-[60%] break-words break-all overflow-hidden"
-                                            title={displayValue}
-                                        >
-                                            {truncate(displayValue, 100)}
-                                        </span>
-                                    </p>
-                                );
-                            })}
-
-                        </div>
-
-                        {/* DELETE */}
-                        <div className="mt-6 flex justify-end">
-                            <button
-                                onClick={() => deleteUser(item.id)}
-                                className="text-xs px-4 py-1 rounded-md bg-white/10 hover:bg-red-500/60 transition"
-                            >
-                                Delete
-                            </button>
-                        </div>
-
-                    </div>
-                ))}
-
+                <input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Caută..."
+                    className="bg-white/10 border border-white/10 rounded-md px-4 py-2 outline-none text-sm w-[260px]"
+                />
             </div>
+
+            {sortedUsers.length === 0 && (
+                <p className="text-center text-white/40">
+                    No data available
+                </p>
+            )}
+
+            {filterKey !== "all" && (
+                <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+                    <table className="w-full text-sm">
+                        <thead className="bg-white/10">
+                        <tr>
+                            <th className="text-left p-4 text-white/50">
+                                #
+                            </th>
+                            <th className="text-left p-4 text-white/50">
+                                {fields.find((f) => f.value === filterKey)?.label}
+                            </th>
+                            <th className="text-right p-4 text-white/50">
+                                Acțiune
+                            </th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        {sortedUsers.map((item, index) => (
+                            <tr
+                                key={item.id}
+                                className="border-t border-white/10"
+                            >
+                                <td className="p-4 text-white/40">
+                                    {index + 1}
+                                </td>
+
+                                <td className="p-4">
+                                    {formatValue(item[filterKey]) || "-"}
+                                </td>
+
+                                <td className="p-4 text-right">
+                                    <button
+                                        onClick={() => deleteUser(item.id)}
+                                        className="text-xs px-4 py-1 rounded-md bg-white/10 hover:bg-red-500/60 transition"
+                                    >
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+
+            {filterKey === "all" && (
+                <div className="grid md:grid-cols-2 gap-6">
+                    {sortedUsers.map((item) => (
+                        <div
+                            key={item.id}
+                            className="backdrop-blur-xl bg-white/5 border border-white/10 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+                        >
+                            <div className="space-y-2 text-sm">
+                                {Object.entries(item).map(([key, value]) => {
+                                    const displayValue = formatValue(value);
+
+                                    return (
+                                        <p
+                                            key={key}
+                                            className="flex justify-between gap-4"
+                                        >
+                                            <span className="text-white/40">
+                                                {key}
+                                            </span>
+
+                                            <span
+                                                className="text-right max-w-[60%] break-words break-all overflow-hidden"
+                                                title={String(displayValue)}
+                                            >
+                                                {truncate(displayValue, 100)}
+                                            </span>
+                                        </p>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="mt-6 flex justify-end">
+                                <button
+                                    onClick={() => deleteUser(item.id)}
+                                    className="text-xs px-4 py-1 rounded-md bg-white/10 hover:bg-red-500/60 transition"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 };
